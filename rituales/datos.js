@@ -95,7 +95,7 @@ const PASOS = [
     { id: 'treb', usa: { trebol: 1 }, n: 'Trébol natural de 4 hojas', d: 'Suerte: esperanza, fe, amor y fortuna. Llévalo en tu libro o billetera.', i: ['abu'], img: 'treb', p: 6, s: 4 },
     { id: 'lisa', n: 'Pulsera roja de hilo', d: 'El hilo rojo cuida tu energía. Pide un deseo al atarla.', i: ['pro'], img: 'lisa', p: 7, s: 9 },
     { id: 'p67', usa: { ojorojo: 1 }, n: 'Pulsera roja con ojo turco', d: 'El hilo rojo te cuida y el ojo devuelve la envidia.', i: ['pro'], img: 'p67', p: 12, s: 2 },
-    { id: 'amul', n: 'Amuleto de la suerte', d: 'Rojo y con forma de bolsita: para llamar a la suerte y el dinero.', i: ['abu', 'pro'], img: 'amul', p: 15, s: 1 },
+    { id: 'amul', n: 'Amuleto de la suerte', d: 'Rojo y con forma de bolsita: para llamar a la suerte y el dinero.', i: ['abu', 'pro'], img: 'amul', p: 15, s: 0 },
     { id: 'ojo', n: 'Ojo turco de vidrio', d: 'Devuelve la envidia y la mala energía. Va en tu puerta o tu auto.', i: ['pro'], img: 'c153', p: 20, s: 1 },
   ] },
   { id: 'altar', n: 'Dale un lugar', d: 'Para armar tu altar y volver a él.', piezas: [
