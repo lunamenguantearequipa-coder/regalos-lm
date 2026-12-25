@@ -6,7 +6,7 @@ const AJUSTES = {
   envio: { aqp: 8, shalom: 12 },
 };
 // RESERVA: unidades reales de lo que comparten los kits y las piezas sueltas. Si alguien pide de un lado, baja del otro.
-const RESERVA = { romero: 5, eucalipto: 2, azul: 2, salvia: 2, lavanda: 1, cedro: 1, lavcedro: 2, artemisa: 3, sal: 2, cuarzo: 12, velaflor: 9, minivela: 4, trebol: 15, ojorojo: 2, soporte: 3 };
+const RESERVA = { romero: 5, eucalipto: 2, azul: 2, salvia: 2, lavanda: 1, cedro: 1, lavcedro: 2, artemisa: 3, sal: 2, cuarzo: 12, velaflor: 9, minivela: 4, trebol: 5, ojorojo: 2, soporte: 2 };
 // usa = qué toma de la RESERVA cada kit o pieza
 // i = intenciones: abu (abundancia), amor, sol (soltar), pro (protección), cla (claridad)
 // foto: [imagen, izquierda %, arriba %, ancho %, giro]
@@ -92,14 +92,14 @@ const PASOS = [
     { id: 'mv', usa: { minivela: 1 }, n: 'Mini vela con flores secas', d: 'Rosa para el amor y caléndula para la luz.', i: ['amor', 'pro', 'cla'], img: 'v99', p: 5, s: 4 },
   ] },
   { id: 'amuleto', n: 'Suma un amuleto', d: 'Suerte y protección para todos los días.', piezas: [
-    { id: 'treb', usa: { trebol: 1 }, n: 'Trébol natural de 4 hojas', d: 'Suerte: esperanza, fe, amor y fortuna. Llévalo en tu libro o billetera.', i: ['abu'], img: 'treb', p: 6, s: 15 },
+    { id: 'treb', usa: { trebol: 1 }, n: 'Trébol natural de 4 hojas', d: 'Suerte: esperanza, fe, amor y fortuna. Llévalo en tu libro o billetera.', i: ['abu'], img: 'treb', p: 6, s: 5 },
     { id: 'lisa', n: 'Pulsera roja de hilo', d: 'El hilo rojo cuida tu energía. Pide un deseo al atarla.', i: ['pro'], img: 'lisa', p: 7, s: 9 },
     { id: 'p67', usa: { ojorojo: 1 }, n: 'Pulsera roja con ojo turco', d: 'El hilo rojo te cuida y el ojo devuelve la envidia.', i: ['pro'], img: 'p67', p: 12, s: 2 },
     { id: 'amul', n: 'Amuleto de la suerte', d: 'Rojo y con forma de bolsita: para llamar a la suerte y el dinero.', i: ['abu', 'pro'], img: 'amul', p: 15, s: 1 },
     { id: 'ojo', n: 'Ojo turco de vidrio', d: 'Devuelve la envidia y la mala energía. Va en tu puerta o tu auto.', i: ['pro'], img: 'c153', p: 20, s: 1 },
   ] },
   { id: 'altar', n: 'Dale un lugar', d: 'Para armar tu altar y volver a él.', piezas: [
-    { id: 'sop', usa: { soporte: 1 }, n: 'Soporte para sahumerio', d: 'El centro de tu altar, para quemar tus hierbas con cuidado. No incluye sahumerio.', i: ['sol'], img: 'sop', p: 35, s: 3 },
+    { id: 'sop', usa: { soporte: 1 }, n: 'Soporte para sahumerio', d: 'El centro de tu altar, para quemar tus hierbas con cuidado. No incluye sahumerio.', i: ['sol'], img: 'sop', p: 35, s: 2 },
     { id: 'pl', n: 'Portavelas luna', d: 'La luna son tus ciclos: soltar y volver a empezar. Material liviano, no es cerámica.', i: ['cla'], img: 'pl', p: 20, s: 1 },
     { id: 'bj', n: 'Bandeja Sol y Luna', d: 'Sol y luna en equilibrio: lo que muestras y lo que sientes. Material liviano, no es cerámica.', i: ['cla'], img: 'bj', p: 20, s: 1 },
   ] },
