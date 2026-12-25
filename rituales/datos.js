@@ -6,12 +6,12 @@ const AJUSTES = {
   envio: { aqp: 8, shalom: 12 },
 };
 // RESERVA: unidades reales de lo que comparten los kits y las piezas sueltas. Si alguien pide de un lado, baja del otro.
-const RESERVA = { romero: 5, eucalipto: 2, azul: 2, salvia: 2, lavanda: 1, cedro: 1, lavcedro: 2, artemisa: 3, sal: 2, cuarzo: 12, velaflor: 9, minivela: 4, trebol: 5, ojorojo: 2, soporte: 2 };
+const RESERVA = { romero: 4, eucalipto: 2, azul: 2, salvia: 2, lavanda: 1, cedro: 1, lavcedro: 2, artemisa: 3, sal: 2, cuarzo: 11, velaflor: 8, minivela: 4, trebol: 4, ojorojo: 2, soporte: 2 };
 // usa = qué toma de la RESERVA cada kit o pieza
 // i = intenciones: abu (abundancia), amor, sol (soltar), pro (protección), cla (claridad)
 // foto: [imagen, izquierda %, arriba %, ancho %, giro]
 const KITS = [
-  { id: 'abu', usa: { romero: 1, cuarzo: 1, velaflor: 1, trebol: 1 }, n: 'Kit Abundancia', i: ['abu'], color: '#e2b04a', suelto: 49, p: 42, s: 4,
+  { id: 'abu', usa: { romero: 1, cuarzo: 1, velaflor: 1, trebol: 1 }, n: 'Kit Abundancia', i: ['abu'], color: '#e2b04a', suelto: 49, p: 42, s: 3,
     d: 'Para pedir prosperidad y abrirle la puerta a lo que quieres que crezca en 2027.',
     trae: [
       ['Sahumerio de romero', 'Limpia y protege tu casa, para que lo bueno encuentre espacio.'],
@@ -69,7 +69,7 @@ const CAJAS = [
 // Pasos para armar un kit propio
 const PASOS = [
   { id: 'limpia', n: 'Limpia tu espacio', d: 'Una hierba para soltar lo viejo antes de pedir.', piezas: [
-    { id: 'sro', usa: { romero: 1 }, n: 'Sahumerio de romero', d: 'Limpia y protege tu hogar, y aclara la mente.', i: ['abu', 'pro'], img: 'sro', p: 25, s: 5 },
+    { id: 'sro', usa: { romero: 1 }, n: 'Sahumerio de romero', d: 'Limpia y protege tu hogar, y aclara la mente.', i: ['abu', 'pro'], img: 'sro', p: 25, s: 4 },
     { id: 'ssb', usa: { salvia: 1 }, n: 'Sahumerio de salvia blanca', d: 'El clásico para limpiar tu casa y a ti antes de empezar.', i: ['sol', 'pro'], img: 'ssb', p: 22, s: 2 },
     { id: 'ssa', usa: { azul: 1 }, n: 'Sahumerio de salvia azul', d: 'Limpieza suave y paz interior, para bajar el ruido.', i: ['amor', 'sol'], img: 'ssa', p: 25, s: 2 },
     { id: 'seu', usa: { eucalipto: 1 }, n: 'Sahumerio de eucalipto', d: 'Renueva el aire de tu casa y se lleva lo pesado.', i: ['sol'], img: 'seu', p: 25, s: 2 },
@@ -78,7 +78,7 @@ const PASOS = [
     { id: 'art', usa: { artemisa: 1 }, n: 'Rollito de artemisa', d: 'La planta de la luna: cierra ciclos y despierta tu intuición.', i: ['sol', 'cla'], img: 's112', p: 10, s: 3 },
   ] },
   { id: 'piedra', n: 'Elige tu piedra', d: 'Guarda tu intención y la llevas contigo.', piezas: [
-    { id: 'cp', usa: { cuarzo: 1 }, n: 'Cuarzo pequeño', d: 'Lo elegimos según tu intención, para llevarlo contigo. Foto referencial.', i: ['abu', 'amor', 'sol', 'pro', 'cla'], img: 'g_bla', p: 10, s: 12 },
+    { id: 'cp', usa: { cuarzo: 1 }, n: 'Cuarzo pequeño', d: 'Lo elegimos según tu intención, para llevarlo contigo. Foto referencial.', i: ['abu', 'amor', 'sol', 'pro', 'cla'], img: 'g_bla', p: 10, s: 11 },
     { id: 'jad', n: 'Aventurina verde en bruto', d: 'La piedra de la suerte y la prosperidad. Atrae oportunidades nuevas.', i: ['abu'], img: 'g_jad', p: 25, s: 1 },
     { id: 'amz', n: 'Amazonita en bruto', d: 'Armonía y verdad. Te ayuda a poner límites con calma.', i: ['abu', 'amor'], img: 'g_amz', p: 25, s: 1 },
     { id: 'tig', n: 'Ojo de tigre en bruto', d: 'Confianza y protección, para decidir con valentía.', i: ['pro', 'abu'], img: 'g_tig', p: 25, s: 1 },
@@ -88,11 +88,11 @@ const PASOS = [
     { id: 'flv', n: 'Fluorita verde en bruto', d: 'Ordena tus ideas. Para estudiar, enfocarte y decidir.', i: ['cla'], img: 'g_flv', p: 25, s: 2 },
   ] },
   { id: 'luz', n: 'Enciende tu intención', d: 'Una vela para el momento de pedir.', piezas: [
-    { id: 'vf', usa: { velaflor: 1 }, n: 'Vela flor aromática', d: 'El fuego que enciende tu pedido. La flor representa lo que se abre.', i: ['abu', 'amor'], img: 'florr', p: 8, s: 9 },
+    { id: 'vf', usa: { velaflor: 1 }, n: 'Vela flor aromática', d: 'El fuego que enciende tu pedido. La flor representa lo que se abre.', i: ['abu', 'amor'], img: 'florr', p: 8, s: 8 },
     { id: 'mv', usa: { minivela: 1 }, n: 'Mini vela con flores secas', d: 'Rosa para el amor y caléndula para la luz.', i: ['amor', 'pro', 'cla'], img: 'v99', p: 5, s: 4 },
   ] },
   { id: 'amuleto', n: 'Suma un amuleto', d: 'Suerte y protección para todos los días.', piezas: [
-    { id: 'treb', usa: { trebol: 1 }, n: 'Trébol natural de 4 hojas', d: 'Suerte: esperanza, fe, amor y fortuna. Llévalo en tu libro o billetera.', i: ['abu'], img: 'treb', p: 6, s: 5 },
+    { id: 'treb', usa: { trebol: 1 }, n: 'Trébol natural de 4 hojas', d: 'Suerte: esperanza, fe, amor y fortuna. Llévalo en tu libro o billetera.', i: ['abu'], img: 'treb', p: 6, s: 4 },
     { id: 'lisa', n: 'Pulsera roja de hilo', d: 'El hilo rojo cuida tu energía. Pide un deseo al atarla.', i: ['pro'], img: 'lisa', p: 7, s: 9 },
     { id: 'p67', usa: { ojorojo: 1 }, n: 'Pulsera roja con ojo turco', d: 'El hilo rojo te cuida y el ojo devuelve la envidia.', i: ['pro'], img: 'p67', p: 12, s: 2 },
     { id: 'amul', n: 'Amuleto de la suerte', d: 'Rojo y con forma de bolsita: para llamar a la suerte y el dinero.', i: ['abu', 'pro'], img: 'amul', p: 15, s: 1 },
