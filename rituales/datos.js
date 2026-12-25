@@ -61,9 +61,9 @@ const KITS = [
     foto: [['sop', 8, 10, 64, 0], ['v99', 60, 54, 31, 0]] },
 ];
 const CAJAS = [
-  { id: 'ctar', n: 'Kit de Tarot', i: ['cla'], img: 'caja-tarot.jpg', p: 180, s: 1,
+  { id: 'ctar', n: 'Kit de Tarot', i: ['cla'], img: 'caja-tarot.jpg', p: 147, antes: 180, s: 1,
     d: 'Para empezar a escuchar tu intuición. El mazo te da las preguntas, el cuaderno guarda tus respuestas, la salvia limpia tu espacio y la vela abre la lectura. Incluye aromatizante y guía.' },
-  { id: 'camor', n: 'Kit de Amor Propio completo', i: ['amor'], img: 'caja-amor.jpg', p: 180, s: 1,
+  { id: 'camor', n: 'Kit de Amor Propio completo', i: ['amor'], img: 'caja-amor.jpg', p: 150, antes: 180, s: 1,
     d: 'Una noche entera para volver a ti. Las rosas llaman al amor y la sal suelta lo que pesa; el gua sha, la crema y el exfoliante son tu forma de cuidarte. Incluye antifaz, tote bag y aromatizante.' },
 ];
 // Pasos para armar un kit propio
