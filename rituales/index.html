@@ -85,7 +85,7 @@ input[type=text]{width:100%;min-height:48px;font:inherit;padding:8px 14px;border
 <div class="mesa"></div>
 <img src="img/sop.webp" alt="" style="left:0;bottom:7%;width:47%"><img src="img/g_ama2.webp" alt="" style="left:44%;bottom:10%;width:24%"><img src="img/florr.webp" alt="" style="left:68%;bottom:8%;width:22%"><img src="img/v99.webp" alt="" style="left:56%;bottom:1%;width:19%"><img src="img/treb.webp" alt="" style="left:83%;bottom:1%;width:12%;transform:rotate(38deg)"></div>
 </div></header>
-<section class="fechas"><div class="ancho"><h2>Cerramos pedidos</h2><p><b>Dom 27, 8 pm</b>Otras ciudades, por Shalom</p><p><b>Mar 29, 8 pm</b>Arequipa, con delivery el 30</p></div></section>
+<section class="fechas"><div class="ancho"><h2>Cerramos pedidos</h2><p id="f-sha"><b>Dom 27, 8 pm</b>Otras ciudades, por Shalom</p><p><b>Mar 29, 8 pm</b>Arequipa, con delivery el 30</p></div></section>
 
 <section class="banda" id="kits"><div class="ancho"><h2>¿Qué quieres para tu 2027?</h2><div class="chips" id="chips"></div>
 <div class="kits" id="lk"></div><div class="cajas" id="lc"></div><a class="propio" href="#piezas"><span><b>¿Prefieres armar el tuyo?</b>Elige tu hierba, tu piedra, tu vela y tu amuleto.</span><span class="boton">Armar mi kit</span></a>
@@ -101,8 +101,8 @@ input[type=text]{width:100%;min-height:48px;font:inherit;padding:8px 14px;border
 <section class="banda como"><div class="ancho"><h2>Cómo pedir</h2><ol>
 <li><b>Elige</b>Agrega tus kits y piezas a tu pedido.</li><li><b>Escríbenos</b>Tu lista se abre lista para enviar en WhatsApp.</li><li><b>Confirmamos</b>Cruzamos el stock por orden de llegada y te damos el total.</li><li><b>Paga</b>Tienes 10 minutos para pagar por Yape y tu pedido queda separado.</li></ol>
 <div class="faq">
-<details><summary>¿Cuánto cuesta el envío?</summary><p>Delivery en Arequipa S/ 8. A otras ciudades enviamos por Shalom, S/ 12.</p></details>
-<details><summary>¿Llega antes del 31?</summary><p>En Arequipa sí: entregamos el miércoles 30. Por Shalom despachamos el lunes 28 y suele tardar de 1 a 3 días según tu ciudad. Si llega después, puedes hacer tu ritual en la luna nueva del 7 de enero.</p></details>
+<details><summary>¿Cuánto cuesta el envío?</summary><p>Delivery en Arequipa S/ 8. <span id="q-costo">A otras ciudades enviamos por Shalom, S/ 12.</span></p></details>
+<details><summary>¿Llega antes del 31?</summary><p>En Arequipa sí: entregamos el miércoles 30. <span id="q-llega">Por Shalom despachamos el lunes 28 y suele tardar de 1 a 3 días según tu ciudad. Si llega después, puedes hacer tu ritual en la luna nueva del 7 de enero.</span></p></details>
 <details><summary>¿Puedo pagar con tarjeta?</summary><p>Sí, con un link de Mercado Pago. Tiene 5 % de comisión.</p></details>
 <details><summary>¿Y si algo se agota?</summary><p>Te avisamos antes de que pagues y te ayudamos a elegir algo parecido.</p></details>
 <details><summary>Ya tengo un pedido con ustedes</summary><p>Marca esa opción al enviar tu lista y lo sumamos al mismo envío, sin costo extra.</p></details>
@@ -112,7 +112,7 @@ input[type=text]{width:100%;min-height:48px;font:inherit;padding:8px 14px;border
 
 <div id="barra" hidden><span id="res"></span><button class="boton" id="ver">Ver mi pedido</button></div>
 <dialog id="hoja" aria-labelledby="th"><div class="hoja"><div class="cab"><h2 id="th" style="font-size:30px">Tu pedido</h2><button id="cerrar" aria-label="Cerrar">×</button></div><div id="filas"></div>
-<fieldset><legend>¿Cómo lo recibes?</legend><label><input type="radio" name="env" id="e-aqp" value="aqp">Delivery en Arequipa, S/ 8</label><label><input type="radio" name="env" id="e-sha" value="shalom">Otra ciudad por Shalom, S/ 12</label><label><input type="radio" name="env" id="e-ya" value="ya">Ya tengo un pedido, súmalo</label></fieldset>
+<fieldset><legend>¿Cómo lo recibes?</legend><label><input type="radio" name="env" id="e-aqp" value="aqp">Delivery en Arequipa, S/ 8</label><label><input type="radio" name="env" id="e-sha" value="shalom"><span id="t-sha">Otra ciudad por Shalom, S/ 12</span></label><label><input type="radio" name="env" id="e-ya" value="ya">Ya tengo un pedido, súmalo</label></fieldset>
 <label class="et" for="nom">Tu nombre</label><input type="text" id="nom" autocomplete="name">
 <div class="total"><span>Total</span><span id="tot"></span></div><a class="boton wa" id="wa" target="_blank" rel="noopener" href="#">Enviar mi lista por WhatsApp</a><p class="nota" style="margin-top:12px">No pagues todavía: primero te confirmamos el stock.</p></div></dialog>
 <script src="datos.js"></script><script>
@@ -124,6 +124,7 @@ for(const k in ped){const x=TODO.find(t=>t.id===k);if(!x||!x.s)delete ped[k];els
 // cuántas unidades más se pueden sumar de x, contando lo que ya usa la lista
 const libre=x=>{let n=x.s-(ped[x.id]||0);for(const c in x.usa||{}){let u=RESERVA[c];for(const y of TODO)u-=(ped[y.id]||0)*(y.usa?.[c]||0);n=Math.min(n,Math.floor(u/x.usa[c]))}return Math.max(0,n)};
 const agotado=()=>Date.now()>new Date(AJUSTES.cierreArequipa);
+const cerrarShalom=()=>{if(Date.now()<=new Date(AJUSTES.cierreShalom))return;const e=$('e-sha');e.checked=false;e.disabled=true;$('t-sha').textContent='Otra ciudad: envíos cerrados este año';$('t-sha').style.opacity=.6;$('f-sha').innerHTML='<b>Cerrado</b>Otras ciudades, por Shalom';$('q-costo').textContent='Los envíos a otras ciudades ya cerraron este año.';$('q-llega').textContent='Los envíos a otras ciudades ya cerraron este año.'};cerrarShalom();
 const quedan=s=>s<1?'Agotado':s===1?'Queda 1':'Quedan '+s;
 const btn=x=>`<button class="mas" data-id="${x.id}"></button>`;
 $('lk').innerHTML=KITS.map(k=>`<article class="kit" data-i="${k.i}"><div class="lamina" style="background:${k.color}">${k.foto.map(([f,l,t,w,r])=>`<img src="img/${f}.webp" alt="" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)">`).join('')}<span class="quedan">${quedan(k.s)}</span></div><div class="info"><h3>${k.n}</h3><p>${k.d}</p><ul>${k.trae.map(([t,m])=>`<li><b>${t}</b><span>${m}</span></li>`).join('')}</ul><details><summary>Cómo hacer el ritual</summary><ol>${k.ritual.map(t=>`<li style="padding:0">${t}</li>`).join('')}</ol></details><div class="pie"><div class="precio"><b>S/ ${k.p}</b>${k.suelto>k.p?`<small>Por separado, S/ ${k.suelto}</small>`:''}</div>${btn(k)}</div></div></article>`).join('');
@@ -134,7 +135,7 @@ for(const c of['chips','chips2'])$(c).innerHTML=INT.map(([v,t])=>`<button data-f
 const pinta=()=>{$('lk').classList.toggle('f',!!filtro);
  document.querySelectorAll('[data-i]').forEach(e=>e.hidden=!!filtro&&!e.dataset.i.split(',').includes(filtro));
  document.querySelectorAll('[data-f]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===filtro));
- document.querySelectorAll('.mas').forEach(b=>{const x=TODO.find(t=>t.id===b.dataset.id),q=ped[x.id]||0;b.disabled=agotado()||!libre(x);b.textContent=agotado()?'Cerrado':x.s<1?'Agotado':q?`En tu lista (${q})`:libre(x)?'Agregar':'Ya en tu lista'});
+ cerrarShalom();document.querySelectorAll('.mas').forEach(b=>{const x=TODO.find(t=>t.id===b.dataset.id),q=ped[x.id]||0;b.disabled=agotado()||!libre(x);b.textContent=agotado()?'Cerrado':x.s<1?'Agotado':q?`En tu lista (${q})`:libre(x)?'Agregar':'Ya en tu lista'});
  document.querySelectorAll('.paso').forEach(p=>p.hidden=!p.querySelector('.pza:not([hidden])'));
  PASOS.forEach(g=>{const a=document.querySelector(`[data-g=${g.id}]`);a.hidden=$('p-'+g.id).hidden;a.classList.toggle('si',g.piezas.some(x=>ped[x.id]))});
  const L=TODO.filter(x=>ped[x.id]),K=L.filter(x=>!SUELTOS.includes(x)),M=L.filter(x=>SUELTOS.includes(x)),n=L.reduce((a,x)=>a+ped[x.id],0),sub=L.reduce((a,x)=>a+x.p*ped[x.id],0),e=AJUSTES.envio[env]||0;
