@@ -45,3 +45,19 @@ const AREAS=[
 // Luna nueva en cada signo en 2027 (hora de Perú, calculada con efemérides)
 const LUNAS=["6 de abril","6 de mayo","4 de junio","3 de julio","2 de agosto","31 de agosto","29 de septiembre","29 de octubre","27 de noviembre","7 de enero","6 de febrero","8 de marzo"];
 const ECLIPSE=[4,10]; // Leo y Acuario: esa luna nueva es también eclipse de Sol
+
+// Memes de la imagen para compartir: «Soy (signo) y en 2027 …». Tres por signo, en el orden de SIGNOS
+const MEMES=[
+["voy a tener paciencia. Pero rápido.","no voy a discutir. Solo voy a tener la razón.","voy a pensar antes de actuar. Ya actué."],
+["salgo de mi zona de confort. Con mantita y snacks.","voy a ser flexible. Siempre que hagamos lo que yo dije.","voy a ahorrar. Después de este último gustito."],
+["por fin me decido. O no. Bueno, sí.","voy a hablar menos. Te lo explico en doce audios.","voy a terminar lo que empiezo. Ya empecé tres cosas más."],
+["ya no voy a llorar. Por lo menos hasta el mediodía.","voy a soltar el pasado. Solo reviso las fotos una vez más.","voy a decir lo que siento. Pero primero adivina."],
+["voy a ser humilde. Nadie va a ser más humilde que yo.","no necesito atención. ¿Ya viste mi historia?","voy a brillar. O sea, lo de siempre."],
+["voy a relajarme. Ya hice el Excel.","no voy a corregir a nadie. Vi tu error, pero no digo nada.","voy a improvisar. De 4:00 a 4:15."],
+["voy a tomar mis decisiones. ¿Tú qué harías?","voy a aprender a decir que no. Si no te molesta.","voy a llegar a tiempo. Me cambio una vez más y salgo."],
+["voy a perdonar. Las capturas se quedan.","no voy a stalkear a nadie. Ya sé todo.","voy a abrirme más. No preguntes."],
+["voy a ahorrar. Ya compré el pasaje.","voy a pensar antes de hablar. Ups.","me quedo en casa. ¿A dónde dijiste que van?"],
+["voy a descansar. Está agendado para noviembre.","voy a trabajar menos. Mando este correo y ya.","voy a divertirme más. Ya le puse meta y plazo."],
+["voy a ser normal. Mentira.","voy a expresar mis sentimientos. Te mando un meme.","voy a contestar mensajes. Voy por los de marzo."],
+["voy a tener los pies en la tierra. Perdón, ¿qué decías?","ya no me enamoro. Hoy vi a alguien en la cola del banco.","voy a dormir menos y hacer más. Lo soñé anoche."]
+];
