@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Contactos de Tu 2027</title>
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#f6eee2;color:#4d0f20;font:17px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:24px 16px 60px}h1{font:400 32px Georgia,serif;margin:0}
+.t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}button,select,input,.wa{min-height:46px;border-radius:12px;border:1px solid #6b1a30;background:#fff;color:#4d0f20;font:inherit;padding:8px 14px}button.p,.wa{background:#6b1a30;color:#fff;text-decoration:none;display:inline-block}
+li{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;gap:4px}ul{list-style:none;padding:0;margin:0}li b{font-size:19px}li div{display:flex;gap:10px;margin-top:8px}.x{border:0;text-decoration:underline;background:none}</style></head><body><main>
+<h1>Contactos de Tu 2027</h1><p id="r">Cargando…</p>
+<div class="t"><input id="q" placeholder="Buscar nombre o celular" aria-label="Buscar"><select id="m" aria-label="Mes de cumpleaños"><option value="0">Todos los cumpleaños</option></select></div>
+<button class="p" id="csv">Descargar lista para Excel</button><ul id="l" style="margin-top:18px"></ul></main>
+<script>{
+const $=i=>document.getElementById(i),K=location.hash.slice(1),M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');let D=[];
+M.forEach((m,i)=>$('m').add(new Option('Cumplen en '+m,i+1)));
+const fe=s=>{const[a,m,d]=s.split('-');return`${+d} de ${M[m-1]} de ${a}`};
+async function pide(b){const r=await fetch('https://tbdvnhpjjulegxilonlx.supabase.co/rest/v1/rpc/panel_2027',{method:'POST',headers:{apikey:'sb_publishable_aizjlk9TPgDFyDQx_nrnZg_wfheRmI2','Content-Type':'application/json'},body:JSON.stringify({p_clave:K,p_borrar:b??null})});if(!r.ok)throw r.status;D=await r.json();pinta()}
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+function pinta(){const q=$('q').value.toLowerCase(),m=+$('m').value,L=D.filter(c=>(!m||+c.nacimiento.slice(5,7)===m)&&(c.nombre.toLowerCase().includes(q)||c.telefono.includes(q.replace(/\D/g,'')||'~')||!q));
+ $('r').textContent=`${D.length} ${D.length===1?'persona dejó':'personas dejaron'} sus datos`+(L.length!==D.length?` · ${L.length} en esta búsqueda`:'');
+ $('l').replaceChildren(...L.map(c=>{const li=el('li');li.append(el('b',c.nombre),el('span','+'+c.telefono),el('span',`${fe(c.nacimiento)} · ${c.signo}`),el('span','Le salió '+c.carta+' · '+new Date(c.created_at).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'medium',timeStyle:'short'})));
+  const d=el('div'),w=el('a','WhatsApp'),x=el('button','Borrar');w.className='wa';w.href='https://wa.me/'+c.telefono;w.target='_blank';w.rel='noopener';x.className='x';let s=0;x.onclick=()=>{if(!s){s=1;x.textContent='Toca otra vez para borrar';return}x.disabled=true;pide(c.id).catch(()=>{x.disabled=false;x.textContent='No se pudo borrar'})};d.append(w,x);li.append(d);return li}))}
+$('q').oninput=$('m').onchange=pinta;
+$('csv').onclick=()=>{const s=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},f=[['Nombre','WhatsApp','Nacimiento','Signo','Carta','Fecha de registro'],...D.map(c=>[c.nombre,c.telefono,c.nacimiento,c.signo,c.carta,c.created_at])].map(r=>r.map(s).join(';')).join('\r\n'),a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+f],{type:'text/csv'}));a.download='contactos-tu-2027.csv';a.click()};
+pide().catch(e=>$('r').textContent=K?'No se pudo abrir la lista. Revisa el link o tu internet.':'Falta la clave en el link.');
+}</script></body></html>
